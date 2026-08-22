@@ -1,98 +1,405 @@
-/* Reset */
+/* reset */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-} 
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
 
-/* Body */
+
+/* 
+   BODY
+*/
+
 body {
-    background: #f5f7fb;
-    color: #333;
-    padding: 40px;
-} 
+    min-height: 100vh;
 
-/* Container */
-.container {
-    max-width: 800px;
-    margin: auto;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-} 
+    color: #e2e8f0;
 
-/* Main heading at top, centered */
+    padding: 50px 20px;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(59, 130, 246, 0.35),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(139, 92, 246, 0.35),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 90%,
+            rgba(14, 165, 233, 0.25),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #172554,
+            #312e81
+        );
+
+    background-attachment: fixed;
+}
+
+
+/* 
+   MAIN HEADING
+ */
+
 .main-heading {
     text-align: center;
-    font-size: 2.5rem;      
-    color: #4a90e2;        
-    margin-bottom: 30px;   
-    font-weight: bold;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+
+    font-size: 2.8rem;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    background: linear-gradient(
+        90deg,
+        #60a5fa,
+        #a78bfa,
+        #c084fc
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    margin-bottom: 35px;
+
+    filter: drop-shadow(
+        0 4px 12px rgba(96, 165, 250, 0.25)
+    );
 }
 
-/* Headings */
+
+/* 
+   MAIN CONTAINER
+*/
+
+.container {
+    width: 100%;
+
+    max-width: 850px;
+
+    margin: auto;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    padding: 38px;
+
+    border-radius: 22px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.30),
+        0 0 40px rgba(99, 102, 241, 0.12);
+
+    backdrop-filter: blur(15px);
+}
+
+
+/*
+   SECTION HEADINGS
+ */
+
 h2 {
-    margin-bottom: 10px;
-    color: #2c3e50;
+    font-size: 1.35rem;
+
+    font-weight: 700;
+
+    color: #0f172a;
+
+    margin-bottom: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
 }
 
-/* Forms */
+
+/* Icons before headings */
+
+h2:first-of-type::before {
+    content: "💬";
+
+    font-size: 1.2rem;
+}
+
+
+h2:last-of-type::before {
+    content: "✉️";
+
+    font-size: 1.2rem;
+}
+
+
+/* forms */
+
 form {
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
-/* Inputs */
+
+/*
+   INPUT & TEXTAREA
+*/
+
 input[type="text"],
 textarea {
     width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+
+    padding: 14px 16px;
+
+    margin: 5px 0 12px;
+
+    border: 1.5px solid #e2e8f0;
+
+    border-radius: 11px;
+
+    background: #f8fafc;
+
+    color: #1e293b;
+
     font-size: 14px;
-    transition: 0.2s;
+
+    transition: all 0.25s ease;
 }
+
+
+/* Textarea */
+
+textarea {
+    min-height: 120px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+
+/* Placeholder */
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* Input hover */
+
+input[type="text"]:hover,
+textarea:hover {
+    border-color: #cbd5e1;
+}
+
 
 /* Input focus */
-input:focus,
+
+input[type="text"]:focus,
 textarea:focus {
-    border-color: #4a90e2;
     outline: none;
+
+    background: white;
+
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10);
+
+    transform: translateY(-1px);
 }
 
-/* Button */
+
+/* 
+   BUTTON
+*/
+
 button {
-    background: #4a90e2;
-    color: white;
     border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
+
+    padding: 11px 22px;
+
+    border-radius: 10px;
+
     cursor: pointer;
+
+    color: white;
+
     font-size: 14px;
-    transition: 0.3s;
+
+    font-weight: 600;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #6366f1
+    );
+
+    box-shadow:
+        0 5px 12px rgba(79, 70, 229, 0.22);
+
+    transition: all 0.25s ease;
 }
+
 
 /* Button hover */
+
 button:hover {
-    background: #357abd;
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(79, 70, 229, 0.30);
+
+    background: linear-gradient(
+        135deg,
+        #1d4ed8,
+        #4f46e5
+    );
 }
 
-/* Output text */
-#answer, #summary {
-    margin-top: 10px;
-    padding: 12px;
-    background: #f0f4ff;
-    border-left: 4px solid #4a90e2;
-    border-radius: 6px;
-    min-height: 30px;
+
+/* Button click */
+
+button:active {
+    transform: translateY(0);
 }
 
-/* Divider */
+
+/* 
+   AI OUTPUT BOXES
+ */
+
+#answer,
+#summary {
+    margin-top: 12px;
+
+    padding: 16px 18px;
+
+    min-height: 48px;
+
+    background: #f8faff;
+
+    border: 1px solid #e0e7ff;
+
+    border-left: 4px solid #6366f1;
+
+    border-radius: 10px;
+
+    color: #334155;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    box-shadow:
+        0 3px 10px rgba(15, 23, 42, 0.03);
+}
+
+
+/* 
+   PROCESSING / LOADING
+*/
+
+#ans-loading,
+#summary-loading {
+    margin: 12px 0;
+
+    padding: 10px 14px;
+
+    color: #6366f1;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    background: #eef2ff;
+
+    border-radius: 8px;
+
+    animation: pulse 1.5s infinite;
+}
+
+
+/* Loading animation */
+
+@keyframes pulse {
+
+    0% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.45;
+    }
+}
+
+
+/*
+   DIVIDER
+*/
+
 hr {
-    margin: 30px 0;
+    margin: 35px 0;
+
     border: none;
-    border-top: 1px solid #eee;
-} 
+
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #e2e8f0,
+        transparent
+    );
+}
+
+
+/* 
+   MOBILE RESPONSIVENESS
+*/
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .main-heading {
+        font-size: 2.1rem;
+
+        margin-bottom: 25px;
+    }
+
+    .container {
+        padding: 25px 20px;
+
+        border-radius: 16px;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    input[type="text"],
+    textarea {
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
